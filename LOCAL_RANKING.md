@@ -37,3 +37,12 @@ Le bouton « Chercher de nouvelles offres » lance les 42 recherches nationales 
 
 Les nouvelles analyses utilisent Qwen3 14B (`qwen3:14b`) par défaut uniquement pour suggérer des points forts et des éléments à vérifier ; le modèle de chaque analyse est conservé et affiché dans l'interface. Le résumé factuel, le score et les preuves sont calculés séparément à partir du profil et du texte de l'annonce. Les mentions de visa, de droit au travail et de citoyenneté sont séparées des habilitations de sécurité (Baseline, NV1, NV2, TSPV, AGSVA). Chaque mention affichée comporte un extrait littéral. Une mention ne prouve pas l'éligibilité, et une formulation inhabituelle peut échapper à la détection : lire l'annonce d'origine. Les éventuels propos de l'IA sur le visa ou les habilitations sont écartés des champs de preuve.
 
+## Export générique pour un tableau de bord
+
+`seekspider_exchange.py` convertit un fichier JSON ou JSONL SeekSpider en un flux JSONL standard. Il conserve le lien, le lieu, le type de contrat, le salaire et la description disponible. Les liens SEEK équivalents sont dédoublonnés sur l’identifiant de l’offre. Une description vide indique qu’il reste du texte à compléter avant de noter l’offre.
+
+```sh
+python seekspider_exchange.py offres.jsonl > offres-normalisees.jsonl
+```
+
+Atelier CV accepte les exports bruts ou normalisés dans son import SeekSpider. Le convertisseur traite le fichier local et utilise uniquement la bibliothèque standard Python.
